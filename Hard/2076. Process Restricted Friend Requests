@@ -1,0 +1,59 @@
+class Solution {
+
+    int[] parent;
+
+    int findParent(int u) {
+        if (parent[u] == u)
+            return u;
+        else
+            return parent[u] = findParent(parent[u]);
+    }
+
+    public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
+        parent = new int[n];
+        int[] size = new int[n];
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+
+        boolean[] ans = new boolean[requests.length];
+
+        for(int i = 0; i < requests.length; i ++) {
+            int u = requests[i][0];
+            int v = requests[i][1];
+            int pu = findParent(u);
+            int pv = findParent(v);
+            if(pu == pv) {
+                ans[i] = true;
+                continue;
+            }
+            boolean flag = false;
+            for(int[] x : restrictions) {
+                int a = x[0], b = x[1];
+                int pa = findParent(a);
+                int pb = findParent(b);
+                if((pa == pu || pa == pv) && (pb == pu || pb == pv)) {
+                    flag = true;
+                    break;
+                }
+            }
+            if(flag) {
+                continue;
+            }
+            ans[i] = true;
+
+            if(size[pv] > size[pu]) {
+                parent[pu] = pv;
+                size[pv] += size[pu];
+                parent[u] = pv;
+            } else {
+                parent[pv] = pu;
+                size[pu] += size[pv];
+                parent[v] = pu;
+            }
+
+        }
+        return ans;
+    }
+}
