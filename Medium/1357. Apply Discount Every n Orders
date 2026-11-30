@@ -1,0 +1,38 @@
+class Cashier {
+
+    int x, c;
+    int[] cost;
+    double disc;
+
+    public Cashier(int n, int discount, int[] products, int[] prices) {
+        x = n;
+        c = 0;
+        int max = 0;
+        for(int i : products)
+            max = Math.max(i, max);
+        cost = new int[max + 1];
+        for(int i = 0; i < products.length; i ++) {
+            cost[products[i]] = prices[i];
+        }
+        disc = 100 - discount;
+        disc *= 0.01;
+    }
+
+    public double getBill(int[] product, int[] amount) {
+        double total = 0;
+        c ++;
+        for(int i = 0; i < product.length; i ++)
+            total += cost[product[i]] * amount[i];
+
+        if(c % x == 0) {
+            total *= disc;
+        }
+        return total;
+    }
+}
+
+/**
+ * Your Cashier object will be instantiated and called as such:
+ * Cashier obj = new Cashier(n, discount, products, prices);
+ * double param_1 = obj.getBill(product,amount);
+ */
