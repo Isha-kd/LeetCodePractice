@@ -1,0 +1,54 @@
+class Solution {
+    int gcd(int a , int b) {
+        if(b == 0)
+            return a;
+        return gcd(b, a % b);
+    }
+    public int nthUglyNumber(int n, int a, int b, int c) {
+        long ab = a;
+        ab *= b;
+        int gab = gcd(a, b);
+        ab /= gab;
+
+        long bc = b;
+        bc *= c;
+        int gbc = gcd(b , c);
+        bc /= gbc;
+
+        long ac = a;
+        ac *= c;
+        int gac = gcd(a , c);
+        ac /= gac;
+
+        long abc = bc;
+        abc *= a;
+        abc /= gcd((int)bc, a);
+
+        int low = 1, high = 2_000_000_000;
+        int ans = 0;
+
+        while(low <= high) {
+            int x = low + (high - low) / 2;
+            long ugly = 0;
+            ugly += x / a;
+            ugly += x / b;
+            ugly += x / c;
+            ugly -= x / ab;
+            ugly -= x / bc;
+            ugly -= x / ac;
+            ugly += x / abc;
+
+            if(ugly == n) {
+                ans = x;
+                break;
+            }
+            if(ugly < n) {
+                low = x + 1;
+            } else {
+                high = x - 1;
+            }
+        }
+        int min = Math.min(ans % a, Math.min(ans % b, ans % c));
+        return ans - min;
+    }
+}
