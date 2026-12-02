@@ -1,0 +1,45 @@
+class Solution {
+    void dfs(List<List<Integer>> list, boolean[] vis, List<Integer> ind, List<Character> l, int u, String s) {
+        vis[u] = true;
+        ind.add(u);
+        l.add(s.charAt(u));
+        for(int v : list.get(u)) {
+            if(!vis[v]) {
+                dfs(list, vis, ind, l, v, s);
+            }
+        }
+
+    }
+    public String smallestStringWithSwaps(String s, List<List<Integer>> pairs) {
+        int n = s.length();
+        List<List<Integer>> list = new ArrayList<>();
+
+        for(int i = 0; i < n; i ++) {
+            list.add(new ArrayList<>());
+        }
+
+        for(int i = 0; i < pairs.size(); i ++) {
+            list.get(pairs.get(i).get(0)).add(pairs.get(i).get(1));
+            list.get(pairs.get(i).get(1)).add(pairs.get(i).get(0));
+        }
+
+        char[] arr = new char[n];
+        boolean[] vis = new boolean[n];
+        for(int i = 0; i < n; i ++) {
+            if(!vis[i]) {
+                List<Integer> ind = new ArrayList<>();
+                List<Character> l = new ArrayList<>();
+                dfs(list, vis, ind, l, i, s);
+                Collections.sort(l);
+                Collections.sort(ind);
+                for(int j = 0; j < ind.size(); j ++) {
+                    arr[ind.get(j)] = l.get(j);
+                }
+            }
+        }
+        StringBuilder ans = new StringBuilder();
+        for(char i : arr)
+            ans.append(i);
+        return ans.toString();
+    }
+}
