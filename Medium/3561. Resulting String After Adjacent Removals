@@ -1,0 +1,20 @@
+class Solution {
+    public String resultingString(String s) {
+        Stack<Character> stack = new Stack<>();
+        for(char i : s.toCharArray()) {
+            if(stack.isEmpty()) {
+                stack.push(i);
+                continue;
+            }
+            if(Math.abs(stack.peek() - i) == 25 || Math.abs(stack.peek() - i ) == 1) {
+                stack.pop();
+            } else
+                stack.push(i);
+        }
+        StringBuilder ans = new StringBuilder();
+        while(!stack.isEmpty()) {
+            ans.append(stack.pop());
+        }
+        return ans.reverse().toString();
+    }
+}
