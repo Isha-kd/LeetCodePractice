@@ -1,0 +1,37 @@
+class Solution {
+    public int minimumBuckets(String hamsters) {
+        int ans = 0;
+        boolean prev = false;
+        int n = hamsters.length();
+        if(n == 1) {
+            if(hamsters.charAt(0) == 'H')
+                return -1;
+            return 0;
+        }
+        for(int i = 0; i < n; i ++) {
+            if(hamsters.charAt(i) == 'H') {
+                if(prev) {
+                    prev = false;
+                    continue;
+                }
+                if(i < n - 1 && hamsters.charAt(i + 1) == '.') {
+                    prev = true;
+                    i ++;
+                    ans ++;
+                } else if(i == n - 1) {
+                    if(hamsters.charAt(i - 1) == 'H')
+                        return -1;
+                    ans ++;
+                } else {
+                    if(i == 0 || hamsters.charAt(i - 1) == 'H')
+                        return -1;
+                    ans ++;
+                    prev = false;
+                }
+            } else {
+                prev = false;
+            }
+        }
+        return ans;
+    }
+}
