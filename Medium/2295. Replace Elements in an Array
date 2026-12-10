@@ -1,0 +1,30 @@
+class Solution {
+    int[] arr;
+    public int[] arrayChange(int[] nums, int[][] operations) {
+        int max = 0;
+        for(int[] i : operations) {
+            max = Math.max(i[0], max);
+            max = Math.max(i[1], max);
+        }
+        arr = new int[max + 1];
+        for(int i = 0; i < max + 1; i ++) {
+            arr[i] = i;
+        }
+        int m = operations.length;
+        for(int i = m - 1; i >= 0; i --) {
+            int[] op = operations[i];
+            arr[op[0]] = arr[op[1]];
+        }
+        int n = nums.length;
+        int[] ans = new int[n];
+        for(int i = 0; i < n; i ++) {
+            if(nums[i] > max) {
+                ans[i] = nums[i];
+            } else {
+                ans[i] = arr[nums[i]];
+            }
+        }
+        return ans;
+    }
+
+}
