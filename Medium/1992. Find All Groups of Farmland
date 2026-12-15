@@ -1,0 +1,34 @@
+class Solution {
+    public int[][] findFarmland(int[][] land) {
+        List<int[]> list = new ArrayList<>();
+        int m = land.length, n = land[0].length;
+        for(int i = 0; i < m; i ++) {
+            for(int j = 0; j < n; j ++) {
+                if(land[i][j] == 0)
+                    continue;
+                if(i > 0 && land[i-1][j] == 1)
+                    continue;
+                int[] arr = new int[4];
+                arr[0] = i;
+                arr[1] = j;
+                while(j < n && land[i][j] == 1) {
+                    j ++;
+                }
+                j --;
+                arr[3] = j;
+                int x = i;
+                while(x < m && land[x][j] == 1) {
+                    x ++;
+                }
+                arr[2] = x - 1;
+                list.add(arr);
+            }
+        }
+        int[][] ans = new int[list.size()][4];
+        int ind = 0;
+        for(int[] i : list) {
+            ans[ind ++] = i;
+        }
+        return ans;
+    }
+}
