@@ -1,0 +1,21 @@
+class Solution {
+    public long appealSum(String s) {
+        long ans = 0;
+        int arr[] = new int[26];
+        Arrays.fill(arr, - 1);
+        int l = s.length();
+        for(int i = 0; i < l; i ++) {
+            char ch = s.charAt(i);
+            if(arr[ch -'a'] != -1) {
+                ans += (arr[ch - 'a'] + 1) * 1l * (i - arr[ch - 'a']);
+            }
+            arr[ch - 'a'] = i;
+        }
+        for(int i = 0; i < 26; i ++) {
+            if(arr[i] != -1) {
+                ans += 1l * (arr[i] + 1) * (l - arr[i]);
+            }
+        }
+        return ans;
+    }
+}
